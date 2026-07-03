@@ -1,1 +1,4 @@
 /.idea
+
+# Lokalne tajne / kredencijali (nikad u git)
+/config/config.local.php

@@ -1,0 +1,223 @@
+/* =========================================================================
+   Inventura - dizajn sustav (moderni sloj preko Bootstrapa 5.3)
+   Brend: narančaste nijanse (#f4a261). Podržava svijetli i tamni način.
+   ========================================================================= */
+
+:root {
+    /* Brend */
+    --brand:      #f4a261;
+    --brand-600:  #f79341;
+    --brand-700:  #f38932;
+    --brand-800:  #e07826;
+    --brand-050:  #fff7f0;
+    --brand-100:  #ffeddd;
+
+    /* Bootstrap override - primarna boja postaje brend narančasta */
+    --bs-primary: #f4a261;
+    --bs-primary-rgb: 244, 162, 97;
+    --bs-link-color: #d97b34;
+    --bs-link-color-rgb: 217, 123, 52;
+    --bs-link-hover-color: #b45f1f;
+
+    /* Površine (svijetli način) */
+    --surface:        #ffffff;
+    --surface-muted:  #f7f4f1;
+    --surface-sunken: #f1ece7;
+    --border-soft:    rgba(0, 0, 0, .07);
+    --shadow-sm: 0 1px 2px rgba(20, 14, 8, .06), 0 1px 3px rgba(20, 14, 8, .05);
+    --shadow-md: 0 4px 14px rgba(20, 14, 8, .08);
+    --radius:    14px;
+    --radius-sm: 10px;
+
+    --sidebar-w: 256px;
+}
+
+[data-bs-theme="dark"] {
+    --surface:        #1c1917;
+    --surface-muted:  #24211e;
+    --surface-sunken: #14110f;
+    --border-soft:    rgba(255, 255, 255, .08);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, .35);
+    --bs-body-bg: #14110f;
+    --bs-body-color: #e7e2dc;
+    --bs-link-color: #f4a261;
+    --bs-link-hover-color: #f7b27e;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--surface-sunken);
+    min-height: 100vh;
+}
+
+/* ---- Brend obojani elementi -------------------------------------------- */
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-600);
+    --bs-btn-hover-border-color: var(--brand-600);
+    --bs-btn-active-bg: var(--brand-700);
+    --bs-btn-active-border-color: var(--brand-700);
+    --bs-btn-disabled-bg: var(--brand);
+    --bs-btn-disabled-border-color: var(--brand);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand-800);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-active-bg: var(--brand-700);
+    --bs-btn-active-border-color: var(--brand-700);
+    font-weight: 600;
+}
+
+.text-brand { color: var(--brand-800) !important; }
+.bg-brand-soft { background: var(--brand-050); }
+[data-bs-theme="dark"] .bg-brand-soft { background: rgba(244, 162, 97, .1); }
+
+.badge.text-bg-primary { color: #fff !important; }
+
+/* ---- App shell: sidebar + glavni sadržaj -------------------------------- */
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: var(--sidebar-w);
+    flex: 0 0 var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem .75rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem .6rem 1rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -.02em;
+}
+.sidebar-brand .logo-dot {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-700) 100%);
+    display: grid; place-items: center; color: #fff; font-size: 1.1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.sidebar-section {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--bs-secondary-color); font-weight: 700;
+    padding: 1rem .8rem .35rem;
+}
+
+.nav-link-app {
+    display: flex; align-items: center; gap: .7rem;
+    padding: .6rem .8rem; border-radius: var(--radius-sm);
+    color: var(--bs-body-color); text-decoration: none;
+    font-weight: 500; transition: background .12s, color .12s;
+    margin-bottom: 2px;
+}
+.nav-link-app i { font-size: 1.15rem; opacity: .85; width: 1.3rem; text-align: center; }
+.nav-link-app:hover { background: var(--surface-muted); }
+.nav-link-app.active {
+    background: var(--brand-050); color: var(--brand-800);
+}
+[data-bs-theme="dark"] .nav-link-app.active { background: rgba(244,162,97,.14); color: var(--brand); }
+.nav-link-app.active i { opacity: 1; }
+
+.sidebar-footer { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--border-soft); }
+
+/* ---- Glavni sadržaj ----------------------------------------------------- */
+.app-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+    display: flex; align-items: center; gap: 1rem;
+    padding: .85rem 1.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky; top: 0; z-index: 20;
+}
+.topbar h1 { font-size: 1.25rem; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+
+.content { padding: 1.75rem 1.5rem; flex: 1; }
+
+/* ---- Kartice ------------------------------------------------------------ */
+.card {
+    --bs-card-border-color: var(--border-soft);
+    --bs-card-bg: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.card-hover { transition: transform .14s, box-shadow .14s; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.stat-card { position: relative; overflow: hidden; }
+.stat-card .stat-icon {
+    position: absolute; right: -6px; bottom: -14px;
+    font-size: 5.5rem; opacity: .10; color: var(--brand-700);
+}
+.stat-card .stat-value { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; }
+.stat-card .stat-label { color: var(--bs-secondary-color); font-weight: 600; font-size: .85rem; }
+
+/* ---- Tablice ------------------------------------------------------------ */
+.table-card { padding: 0; overflow: hidden; }
+.table-modern { margin: 0; }
+.table-modern > :not(caption) > * > * { padding: .8rem 1rem; }
+.table-modern thead th {
+    background: var(--surface-muted); border-bottom: 1px solid var(--border-soft);
+    font-size: .74rem; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--bs-secondary-color); font-weight: 700;
+}
+
+/* ---- Status čipovi ------------------------------------------------------ */
+.chip { display: inline-flex; align-items: center; gap: .35rem;
+    padding: .2rem .6rem; border-radius: 100px; font-size: .78rem; font-weight: 600; }
+.chip-novo    { background: #d1e7dd; color: #0a5c37; }
+.chip-kolicina{ background: #fff3cd; color: #7a5b00; }
+.chip-nestalo { background: #f8d7da; color: #842029; }
+.chip-nema    { background: var(--surface-muted); color: var(--bs-secondary-color); }
+.chip-live    { background: var(--brand-050); color: var(--brand-800); }
+
+/* ---- Auth stranice ------------------------------------------------------ */
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+    background: radial-gradient(1200px 600px at 100% -10%, var(--brand-050), transparent),
+                var(--surface-sunken); }
+.auth-card { width: 100%; max-width: 420px; }
+
+/* ---- Pomoćno ------------------------------------------------------------ */
+.avatar-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--brand-050); color: var(--brand-800);
+    display: grid; place-items: center; font-weight: 700; flex: 0 0 auto;
+}
+[data-bs-theme="dark"] .avatar-circle { background: rgba(244,162,97,.16); color: var(--brand); }
+
+/* ---- Responzivno: sidebar postaje offcanvas ----------------------------- */
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed; z-index: 1045; left: 0; top: 0;
+        transform: translateX(-100%); transition: transform .2s ease;
+        box-shadow: var(--shadow-md);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-backdrop {
+        position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1040;
+        opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .sidebar-backdrop.show { opacity: 1; pointer-events: auto; }
+    .menu-toggle { display: inline-flex !important; }
+}
+.menu-toggle { display: none; }
