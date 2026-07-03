@@ -73,7 +73,6 @@ function translate_route($r) // prijevod ruta na hrvatski
         "admin/js_upload" => "admin/izbriši stavke",
         "importdb" => "import DB",
         "upload" => "upload",
-        "bf" => "bf",
         "scan" => "Sken"
     ];
 

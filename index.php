@@ -30,8 +30,6 @@ $routes = [
     "importdb" => "importdb.php",
     "upload" => "upload.php",
     "api" => "api.php",
-
-    "bf" => "bf.php",
 ];
 
 if (array_key_exists($route . "/" . $sub_route, $routes)) {
@@ -50,8 +48,6 @@ if ($route == "login" || $route == "register") {
     require_once $routes["upload"];
 } elseif ($route == "importdb") {
     require_once $routes["importdb"];
-} elseif ($route == "bf") {
-    require_once $routes["bf"];
 } else {
     if (isset($_COOKIE["sessionid"])) {
 
